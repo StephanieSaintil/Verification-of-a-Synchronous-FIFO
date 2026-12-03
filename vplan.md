@@ -7,7 +7,7 @@
 **In scope:** This plan verifies the functionality fifo using constrained-random stimulus and directed tests. 
                 It covers reset behaviors, status flags, count, and the ordering of the output data.
                 
-**Out of scope:** Verification does not guarantee behaviors for all pointer wrap inputs .
+**Out of scope:** 
 
 **Assumptions about the environment:** rising-edge clock, active-low synchronous reset
 
@@ -60,8 +60,11 @@ An untraceable test is a test nobody can defend.
 
 | Test | Features | Kind | Pass criterion |
 |------|----------|------|----------------|
-| basic read/write   | F6 & F7  | CRV | Accepted read results in count - 1, Accepted write results in count + 1 |
-| write when full |  | CRV | Accepted read results in count - 1, Accepted write results in count + 1 |
+| basic read/write |F5, F6 & F7 | CRV | Accepted read results in count - 1, Accepted write results in count + 1 |
+| write when full |  F10, F2 | CRV | Writes are dropped |
+| read when empty |  F9, F3  | CRV | Reads ignored |
+| reset when count > 1 | F4  | Directed | Produces the same state as reset when count = 0
+| changed parameters | F1 | correctness of output values unchanged (WIDTH = 7, DEPTH = 5), (WIDTH = 16, DEPTH = 16) | 
 
 ## 5. Risk and spec ambiguity
 
@@ -80,5 +83,5 @@ negotiation.
 - Assertions: 1. Count: C1, C2, C8, and C3
               2. Full and Empty: C5
               3. rd_data: C4
-- What I will report as **not verified**: Verification does not include
+- What I will report as **not verified**: 
 
