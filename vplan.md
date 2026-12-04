@@ -7,7 +7,7 @@
 **In scope:** This plan verifies the functionality fifo using constrained-random stimulus and directed tests. 
                 It covers reset behaviors, status flags, count, and the ordering of the output data.
                 
-**Out of scope:** 
+**Out of scope:** It does not explicitly verify first-word fall-through or any other timing related features.
 
 **Assumptions about the environment:** rising-edge clock, active-low synchronous reset
 
@@ -83,5 +83,6 @@ negotiation.
 - Assertions: 1. Count: C1, C2, C8, and C3
               2. Full and Empty: C5
               3. rd_data: C4
-- What I will report as **not verified**: 
+  
+- What I will report as **not verified**: No explicit verification of timing for rd_data.
 
