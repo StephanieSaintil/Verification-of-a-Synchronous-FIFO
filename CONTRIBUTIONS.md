@@ -13,7 +13,7 @@
 
 | Member | What they owned | Evidence (commits / files / PRs) | Approx. share |
 |--------|-----------------|----------------------------------|--------------:|
-|     Stephanie Saintil   |                 |                                  |               |
+|     Stephanie Saintil   |   complete plan detailing features, etc. | commits and files |  100%    |
 |        |                 |                                  |               |
 
 **Shared or paired work:**
@@ -104,7 +104,7 @@ person, always.
 
 | Where | Used for | Verified by | Where the verification shows |
 |-------|----------|-------------|------------------------------|
-|       |          |             |                              |
+|    vplan.md   |    scope     |      |                              |
 
 ---
 
