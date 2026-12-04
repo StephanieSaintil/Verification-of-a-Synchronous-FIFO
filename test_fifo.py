@@ -1,18 +1,3 @@
-"""STUDENT STARTER -- Week 5 constrained-random FIFO testbench (pyvsc).
-
-Goal: replace directed stimulus with a @vsc.randobj transaction and a proper
-scoreboard so the constrained-random suite finds the whole FIFO mutant pool.
-
-Right now this is deliberately weak: the transaction is uniform random (no bias
-toward the boundaries), the run is short, and the scoreboard checks *only*
-count. That leaves the full/empty flags, the FWFT head (rd_data), pointer wrap,
-and the simultaneous-read+write corner completely unchecked -- raise the
-found/total by finishing the TODOs.
-
-Run:    make SIM=icarus
-Score:  cd code && just mutate fifo_crv            # released pool
-        cd code && just mutate fifo_crv hidden     # hidden pool (grading)
-"""
 
 import random
 import os
@@ -215,3 +200,59 @@ async def test_crv(dut):
         count = getattr(sb, name)
         dut._log.info(f"{name}: {count}")
         assert count, f"stimulus never covered {name}"
+
+@cocotb.test()
+async def test_reset_nonempty(dut):
+    drv = FifoDriver(dut)
+    await drv.reset()
+
+    d = dut
+
+    for value in [0x12, 0x34, 0x56, 0x78]:
+
+        await FallingEdge(d.clk)
+
+        d.wr_en.value = 1
+        d.wr_data.value = value
+        d.rd_en.value = 0
+
+        await RisingEdge(d.clk)
+        await Timer(1, units="ns")
+
+    assert int(d.count.value) == 4
+    assert int(d.empty.value) == 0
+
+    await FallingEdge(d.clk)
+
+    d.wr_en.value = 0
+    d.rd_en.value = 0
+    d.rst_n.value = 0
+
+    for _ in range(3):
+        await RisingEdge(d.clk)
+        await Timer(1, units="ns")
+
+        assert int(d.count.value) == 0
+        assert int(d.empty.value) == 1
+        assert int(d.full.value) == 0
+
+    await FallingEdge(d.clk)
+    d.rst_n.value = 1
+
+    await RisingEdge(d.clk)
+    await Timer(1, units="ns")
+
+    assert int(d.count.value) == 0
+    assert int(d.empty.value) == 1
+    assert int(d.full.value) == 0
+
+    await FallingEdge(d.clk)
+
+    d.wr_en.value = 0
+    d.rd_en.value = 1
+
+    await RisingEdge(d.clk)
+    await Timer(1, units="ns")
+
+    assert int(d.count.value) == 0
+    assert int(d.empty.value) == 1
